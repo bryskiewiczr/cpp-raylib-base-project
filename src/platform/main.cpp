@@ -6,7 +6,6 @@
 
 #define SCREEN_WIDTH        800
 #define SCREEN_HEIGHT       600
-#define RESOURCES_PATH      "resources/"
 
 int main() {
 #if PRODUCTION_BUILD == 1
