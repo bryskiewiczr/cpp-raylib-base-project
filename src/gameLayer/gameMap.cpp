@@ -13,15 +13,15 @@ void GameMap::create(int width, int height) {
     }
 }
 
-Block &GameMap::getBlockUnsafe(int x, int y) {
+Block &GameMap::getBlockRef(int x, int y) {  // declares a reference // unsafe
     assert(mapData.size() == width * height);
     assert(x >= 0 && y >= 0 && x < width && y < height);
-    return mapData[x + y * width];
+    return mapData[x + y * width];  // returns a reference to a block
 }
 
-Block *GameMap::getBlockSafe(int x, int y) {
+Block *GameMap::getBlockPtr(int x, int y) {  // declares a pointer // safe
     assert(mapData.size() == width * height);
     if (x < 0 || y < 0 || x >= width || y >= height)
         return nullptr;
-    return &mapData[x + y * width];
+    return &mapData[x + y * width];  // returns a memory address
 }

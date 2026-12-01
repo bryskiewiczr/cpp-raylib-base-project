@@ -9,7 +9,7 @@ struct GameMap {
 
     void create(int width, int height);
 
-    Block &getBlockUnsafe(int x, int y);
+    Block &getBlockRef(int x, int y);
 
-    Block *getBlockSafe(int x, int y);
+    Block *getBlockPtr(int x, int y);
 };
