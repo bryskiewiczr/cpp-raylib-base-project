@@ -1,4 +1,4 @@
-#include <gameMain.h>
+#include <game_main.h>
 #include <imgui.h>
 #include <iostream>
 #include <raylib.h>
@@ -23,7 +23,7 @@ int main() {
   io.FontGlobalScale = 2.0f;
 #pragma endregion
 
-  if (!GameStart()) {
+  if (!game_start()) {
     return 0;
   }
 
@@ -39,7 +39,7 @@ int main() {
     ImGui::PopStyleColor(2);
 #pragma endregion
 
-    if (!GameUpdate()) {
+    if (!game_update()) {
       CloseWindow();
     }
 
@@ -49,6 +49,6 @@ int main() {
 
   rlImGuiShutdown();
   CloseWindow();
-  CloseGame();
+  close_game();
   return 0;
 }

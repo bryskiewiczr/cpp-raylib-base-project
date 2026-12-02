@@ -2,11 +2,11 @@
 
 #include <helpers.h>
 
-Rectangle getTextureAtlas(int x, int y, int cellSizePixelsX, int cellSizePixelsY) {
+Rectangle get_texture_atlas(int x, int y, int cell_size_x_px, int cell_size_y_px) {
     return Rectangle{
-        static_cast<float>(x * cellSizePixelsX),
-        static_cast<float>(y * cellSizePixelsY),
-        static_cast<float>(cellSizePixelsX),
-        static_cast<float>(cellSizePixelsY),
+        static_cast<float>(x * cell_size_x_px),
+        static_cast<float>(y * cell_size_y_px),
+        static_cast<float>(cell_size_x_px),
+        static_cast<float>(cell_size_y_px),
     };
-};
+}

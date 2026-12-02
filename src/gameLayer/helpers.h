@@ -2,4 +2,4 @@
 
 #include <raylib.h>
 
-Rectangle getTextureAtlas(int x, int y, int cellSizePixelsX, int cellSizePixelsY);
+Rectangle get_texture_atlas(int x, int y, int cell_size_x_px, int cell_size_y_px);

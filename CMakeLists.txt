@@ -17,11 +17,11 @@ add_subdirectory(thirdparty/rlimgui)
 file(GLOB_RECURSE MY_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
 add_executable("${CMAKE_PROJECT_NAME}"
-        src/gameLayer/assetManager.cpp
-        src/gameLayer/assetManager.h
+        src/gameLayer/asset_manager.cpp
+        src/gameLayer/asset_manager.h
         src/gameLayer/blocks.h
-        src/gameLayer/gameMap.cpp
-        src/gameLayer/gameMap.h
+        src/gameLayer/game_map.cpp
+        src/gameLayer/game_map.h
         src/gameLayer/helpers.cpp
         src/gameLayer/helpers.h)
 
