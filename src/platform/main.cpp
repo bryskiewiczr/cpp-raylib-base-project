@@ -1,8 +1,9 @@
-#include <game_main.h>
 #include <imgui.h>
-#include <iostream>
 #include <raylib.h>
 #include <rlImGui.h>
+
+#include "game_main.h"
+
 
 #define SCREEN_WIDTH        800
 #define SCREEN_HEIGHT       600

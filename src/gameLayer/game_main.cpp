@@ -49,26 +49,44 @@ bool game_update() {
     game_data.camera.offset = {static_cast<float>(GetScreenWidth()) / 2.0f, static_cast<float>(GetScreenHeight()) / 2.0f};
     BeginMode2D(game_data.camera);
 
+
+    // draw only blocks that are within the viewport
     Vector2 top_left_of_viewport = GetScreenToWorld2D({0, 0}, game_data.camera);
     Vector2 bottom_right_of_viewport = GetScreenToWorld2D({static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())}, game_data.camera);
-
     int viewport_min_x = static_cast<int>(floorf(top_left_of_viewport.x - 1));
     int viewport_max_x = static_cast<int>(floorf(bottom_right_of_viewport.x + 1));
     int viewport_min_y = static_cast<int>(floorf(top_left_of_viewport.y - 1));
     int viewport_max_y = static_cast<int>(floorf(bottom_right_of_viewport.y + 1));
-
     viewport_min_x = Clamp(viewport_min_x, 0, game_data.game_map.width - 1);
     viewport_max_x = Clamp(viewport_max_x, 0, game_data.game_map.width - 1);
     viewport_min_y = Clamp(viewport_min_y, 0, game_data.game_map.height - 1);
     viewport_max_y = Clamp(viewport_max_y, 0, game_data.game_map.height - 1);
 
+    // rendering the blocks within the viewport
     for (int y = viewport_min_y; y <= viewport_max_y; y++) {
         for (int x = viewport_min_x; x <= viewport_max_x; x++) {
             auto &b = game_data.game_map.get_block_ref(x, y);
-            if (b.type != Block::air) {
+            if (b.type != Block::air && b.type != Block::wooden_log && b.type != Block::leaves) {
                 DrawTexturePro(
                     asset_manager.textures,
                     get_texture_atlas(b.type, 0, 32, 32), // source
+                    {static_cast<float>(x), static_cast<float>(y), 1, 1}, // destination
+                    {0, 0}, // origin (top-left corner)
+                    0.0f, // rotation
+                    WHITE // tint
+                );
+            } else if (b.type == Block::wooden_log || b.type == Block::leaves) {
+                /*
+                 * if selected block is wooden log or leaves, we're drawing a tree
+                 * we need to check if any adjacent blocks are logs or trees
+                 * to select a correct texture from the atlas
+                 */
+                auto* left_block = game_data.game_map.get_block_ptr(x -1, y);
+                auto* right_block = game_data.game_map.get_block_ptr(x + 1, y);
+
+                DrawTexturePro(
+                    asset_manager.tree_textures,
+                    get_texture_atlas(b.type, 0, 32, 32),
                     {static_cast<float>(x), static_cast<float>(y), 1, 1}, // destination
                     {0, 0}, // origin (top-left corner)
                     0.0f, // rotation
@@ -100,7 +118,7 @@ bool game_update() {
     if (IsKeyDown(KEY_FIVE))
         game_data.selected_block.type = Block::leaves;
 
-
+    // block placing and destruction
     Block* block = game_data.game_map.get_block_ptr(block_x, block_y);
     if (block) {
         if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
