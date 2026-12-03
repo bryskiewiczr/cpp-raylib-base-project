@@ -23,7 +23,8 @@ add_executable("${CMAKE_PROJECT_NAME}"
         src/gameLayer/game_map.cpp
         src/gameLayer/game_map.h
         src/gameLayer/helpers.cpp
-        src/gameLayer/helpers.h)
+        src/gameLayer/helpers.h
+        src/gameLayer/walls.h)
 
 set_property(TARGET "${CMAKE_PROJECT_NAME}" PROPERTY CXX_STANDARD 17)
 

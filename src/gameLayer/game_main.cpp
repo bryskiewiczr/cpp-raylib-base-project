@@ -12,6 +12,7 @@
 namespace {
     struct GameData {
         GameMap game_map{};
+        WallMap wall_map{};
         Camera2D camera{};
         Block selected_block{};
     };
@@ -29,6 +30,9 @@ bool game_start() {
     game_data.game_map.get_block_ref(2, 2).type = Block::wooden_log;
     game_data.game_map.get_block_ref(3, 3).type = Block::leaves;
     game_data.game_map.get_block_ref(4, 4).type = Block::glass;
+
+    game_data.wall_map.create(30, 10);
+    game_data.wall_map.get_wall_ref(5, 5).type = Wall::dirt_wall;
 
     game_data.camera.target = {0, 0};
     game_data.camera.rotation = 0.0f;
@@ -66,6 +70,19 @@ bool game_update() {
     for (int y = viewport_min_y; y <= viewport_max_y; y++) {
         for (int x = viewport_min_x; x <= viewport_max_x; x++) {
             auto &b = game_data.game_map.get_block_ref(x, y);
+            auto &w = game_data.wall_map.get_wall_ref(x, y);
+
+            if (w.type != Block::air) {
+                DrawTexturePro(
+                    asset_manager.wall_textures,
+                    get_texture_atlas(w.type, 0, 32, 32),
+                    {static_cast<float>(x), static_cast<float>(y), 1, 1},
+                    {0, 0},
+                    0.0f,
+                    WHITE
+                );
+            }
+
             if (b.type != Block::air && b.type != Block::wooden_log) {
                 DrawTexturePro(
                     asset_manager.textures,

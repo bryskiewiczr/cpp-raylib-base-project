@@ -59,6 +59,5 @@ struct Block {
         bone_platform,
         block_count,
     };
-
     std::uint16_t type = 0;
 };
