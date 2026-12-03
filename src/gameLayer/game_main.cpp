@@ -66,7 +66,7 @@ bool game_update() {
     for (int y = viewport_min_y; y <= viewport_max_y; y++) {
         for (int x = viewport_min_x; x <= viewport_max_x; x++) {
             auto &b = game_data.game_map.get_block_ref(x, y);
-            if (b.type != Block::air && b.type != Block::wooden_log && b.type != Block::leaves) {
+            if (b.type != Block::air && b.type != Block::wooden_log) {
                 DrawTexturePro(
                     asset_manager.textures,
                     get_texture_atlas(b.type, 0, 32, 32), // source
@@ -77,20 +77,42 @@ bool game_update() {
                 );
             } else if (b.type == Block::wooden_log || b.type == Block::leaves) {
                 /*
-                 * if selected block is wooden log or leaves, we're drawing a tree
+                 * if block is wooden log or leaves, we're drawing a tree
                  * we need to check if any adjacent blocks are logs or trees
                  * to select a correct texture from the atlas
                  */
                 auto* left_block = game_data.game_map.get_block_ptr(x -1, y);
                 auto* right_block = game_data.game_map.get_block_ptr(x + 1, y);
+                auto* upper_block = game_data.game_map.get_block_ptr(x, y - 1);
+                auto* lower_block = game_data.game_map.get_block_ptr(x, y + 1);
+
+                int block_to_draw{};
+                if (b.type == Block::wooden_log) {
+                    if (upper_block->type == Block::leaves && lower_block->type == Block::wooden_log)
+                        block_to_draw = 5;
+                    else if (upper_block->type == Block::leaves && (left_block->type == Block::leaves || right_block->type == Block::leaves))
+                        block_to_draw = 5;
+                    else if (upper_block->type == Block::air && (left_block->type != Block::air || right_block->type != Block::air))
+                        block_to_draw = 5;
+                    else if (upper_block->type == Block::air)
+                        block_to_draw = 6;
+                    else if (left_block->type == Block::leaves && right_block->type != Block::leaves)
+                        block_to_draw = 3;
+                    else if (right_block->type == Block::leaves && left_block->type != Block::leaves)
+                        block_to_draw = 2;
+                    else if (right_block->type == Block::leaves && left_block->type == Block::leaves)
+                        block_to_draw = 1;
+                    else if (right_block->type != Block::leaves && left_block->type != Block::leaves)
+                        block_to_draw = 0;
+                }
 
                 DrawTexturePro(
                     asset_manager.tree_textures,
-                    get_texture_atlas(b.type, 0, 32, 32),
-                    {static_cast<float>(x), static_cast<float>(y), 1, 1}, // destination
-                    {0, 0}, // origin (top-left corner)
-                    0.0f, // rotation
-                    WHITE // tint
+                    get_texture_atlas(block_to_draw, 0, 32, 32),
+            {static_cast<float>(x), static_cast<float>(y), 1, 1},
+                    {0, 0},
+                    0.0f,
+                    WHITE
                 );
             }
         }
