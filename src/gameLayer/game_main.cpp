@@ -53,7 +53,6 @@ bool game_update() {
     game_data.camera.offset = {static_cast<float>(GetScreenWidth()) / 2.0f, static_cast<float>(GetScreenHeight()) / 2.0f};
     BeginMode2D(game_data.camera);
 
-
     // draw only blocks that are within the viewport
     Vector2 top_left_of_viewport = GetScreenToWorld2D({0, 0}, game_data.camera);
     Vector2 bottom_right_of_viewport = GetScreenToWorld2D({static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())}, game_data.camera);
@@ -86,7 +85,7 @@ bool game_update() {
             if (b.type != Block::air && b.type != Block::wooden_log) {
                 DrawTexturePro(
                     asset_manager.textures,
-                    get_texture_atlas(b.type, 0, 32, 32), // source
+                    get_texture_atlas(b.type, b.variant, 32, 32), // source
                     {static_cast<float>(x), static_cast<float>(y), 1, 1}, // destination
                     {0, 0}, // origin (top-left corner)
                     0.0f, // rotation
@@ -105,14 +104,14 @@ bool game_update() {
 
                 int block_to_draw{};
                 if (b.type == Block::wooden_log) {
-                    if (upper_block->type == Block::leaves && lower_block->type == Block::wooden_log)
-                        block_to_draw = 5;
-                    else if (upper_block->type == Block::leaves && (left_block->type == Block::leaves || right_block->type == Block::leaves))
-                        block_to_draw = 5;
-                    else if (upper_block->type == Block::air && (left_block->type != Block::air || right_block->type != Block::air))
-                        block_to_draw = 5;
-                    else if (upper_block->type == Block::air)
+                    if (upper_block->type == Block::air)
                         block_to_draw = 6;
+                    else if (
+                           (upper_block->type == Block::leaves && lower_block->type == Block::wooden_log)
+                        || (upper_block->type == Block::leaves && (left_block->type == Block::leaves || right_block->type == Block::leaves))
+                        || (upper_block->type == Block::air && (left_block->type != Block::air || right_block->type != Block::air))
+                    )
+                        block_to_draw = 5;
                     else if (left_block->type == Block::leaves && right_block->type != Block::leaves)
                         block_to_draw = 3;
                     else if (right_block->type == Block::leaves && left_block->type != Block::leaves)
@@ -125,7 +124,7 @@ bool game_update() {
 
                 DrawTexturePro(
                     asset_manager.tree_textures,
-                    get_texture_atlas(block_to_draw, 0, 32, 32),
+                    get_texture_atlas(block_to_draw, b.variant, 32, 32),
             {static_cast<float>(x), static_cast<float>(y), 1, 1},
                     {0, 0},
                     0.0f,
@@ -164,7 +163,10 @@ bool game_update() {
             if (block) { *block = {}; }
         }
         else if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
-            if (block) { block->type = game_data.selected_block.type; }
+            if (block) {
+                block->type = game_data.selected_block.type;
+                block->variant = GetRandomValue(0, 3);
+            }
         }
     }
 

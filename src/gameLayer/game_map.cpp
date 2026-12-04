@@ -47,12 +47,14 @@ Block *GameMap::get_block_ptr(int x, int y) {
     return &map_data[x + y * width];  // returns a memory address
 }
 
+
+    
 void WallMap::create(int w, int h) {
     /*
-     * initialize an empty map,
-     * resize using width and height
-     * and finally clear all blocks
-     */
+    * initialize an empty map,
+    * resize using width and height
+    * and finally clear all blocks
+    */
     *this = {};
     wall_data.resize(w * h);
     this->width = w;
