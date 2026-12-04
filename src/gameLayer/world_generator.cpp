@@ -17,8 +17,9 @@ void generate_world(GameMap &game_map, WallMap &wall_map, const int width, const
             Block block;
 
             // random materials
-            const bool gold = get_random_chance(rng, .02f);
-            const bool copper = get_random_chance(rng, .05f);
+            const bool gold = get_random_chance(rng, .02f);     // 2% chance for gold
+            const bool copper = get_random_chance(rng, .05f);   // 5% chance for copper
+            const bool grass = get_random_chance(rng, .25f);    // 25% chance for grass block to grow grass
 
             // building the world from the ground up
             // a layer of stone
@@ -38,11 +39,15 @@ void generate_world(GameMap &game_map, WallMap &wall_map, const int width, const
 
             // grass on top of dirt
             if (y == third) {
-                block.type = Block::grass;
+                block.type = Block::grass_block;
+            }
+
+            if (y == third - 1) {
+                if (grass) block.type = Block::grass;
             }
 
             // then air
-            if (y < third) {
+            if (y < third - 1) {
                 block.type = Block::air;
             }
             game_map.get_block_ref(x, y) = block;
