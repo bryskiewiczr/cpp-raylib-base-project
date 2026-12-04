@@ -1,5 +1,6 @@
 #include <cmath>
 #include <fstream>
+#include <imgui.h>
 #include <raylib.h>
 #include <raymath.h>
 
@@ -137,10 +138,11 @@ bool game_update() {
     }
 
 #pragma region camera movement
-    if (IsKeyDown(KEY_A)) game_data.camera.target.x -= 7.0f * delta_time;
-    if (IsKeyDown(KEY_D)) game_data.camera.target.x += 7.0f * delta_time;
-    if (IsKeyDown(KEY_W)) game_data.camera.target.y -= 7.0f * delta_time;
-    if (IsKeyDown(KEY_S)) game_data.camera.target.y += 7.0f * delta_time;
+    static float CAMERA_SPEED = 10.0f;
+    if (IsKeyDown(KEY_A)) game_data.camera.target.x -= CAMERA_SPEED * delta_time;
+    if (IsKeyDown(KEY_D)) game_data.camera.target.x += CAMERA_SPEED * delta_time;
+    if (IsKeyDown(KEY_W)) game_data.camera.target.y -= CAMERA_SPEED * delta_time;
+    if (IsKeyDown(KEY_S)) game_data.camera.target.y += CAMERA_SPEED * delta_time;
 #pragma endregion
 
     Vector2 cursor_pos_in_world = GetScreenToWorld2D(GetMousePosition(), game_data.camera);
@@ -183,6 +185,11 @@ bool game_update() {
     );
 
     EndMode2D();
+
+    ImGui::Begin("Game Controls");
+    ImGui::SliderFloat("Camera zoom: ", &game_data.camera.zoom, 10, 150);
+    ImGui::SliderFloat("Camera speed: ", &CAMERA_SPEED, 5, 30);
+    ImGui::End();
 
     // selected block overlay
     DrawTexturePro(
