@@ -29,7 +29,7 @@ static GameData game_data;
 bool game_start() {
     asset_manager.load_all();
 
-    generate_world(game_data.game_map, WORLD_WIDTH, WORLD_HEIGHT, 1);
+    generate_world(game_data.game_map, game_data.wall_map, WORLD_WIDTH, WORLD_HEIGHT, 1);
 
     game_data.wall_map.create(WORLD_WIDTH, WORLD_HEIGHT);
     game_data.wall_map.get_wall_ref(5, 5).type = Wall::dirt_wall;
