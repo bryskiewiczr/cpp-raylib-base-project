@@ -73,8 +73,8 @@ Wall &WallMap::get_wall_ref(int x, int y) {
     assert(
            x >= 0
         && y >= 0
-        && x < width
-        && y < height
+        && x <= width
+        && y <= height
     );
     return wall_data[x + y * width];
 }
@@ -86,8 +86,8 @@ Wall *WallMap::get_wall_ptr(int x, int y) {
      */
     assert(wall_data.size() == width * height);
     if (
-           x < 0
-        || y < 0
+           x <= 0
+        || y <= 0
         || x >= width
         || y >= height
     )

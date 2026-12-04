@@ -7,6 +7,11 @@
 #include "game_main.h"
 #include "game_map.h"
 #include "helpers.h"
+#include "world_generator.h"
+
+
+#define WORLD_WIDTH 200
+#define WORLD_HEIGHT 50
 
 
 namespace {
@@ -24,14 +29,9 @@ static GameData game_data;
 bool game_start() {
     asset_manager.load_all();
 
-    game_data.game_map.create(30, 10);
-    game_data.game_map.get_block_ref(0, 0).type = Block::dirt;
-    game_data.game_map.get_block_ref(1, 1).type = Block::grass;
-    game_data.game_map.get_block_ref(2, 2).type = Block::wooden_log;
-    game_data.game_map.get_block_ref(3, 3).type = Block::leaves;
-    game_data.game_map.get_block_ref(4, 4).type = Block::glass;
+    generate_world(game_data.game_map, WORLD_WIDTH, WORLD_HEIGHT, 1);
 
-    game_data.wall_map.create(30, 10);
+    game_data.wall_map.create(WORLD_WIDTH, WORLD_HEIGHT);
     game_data.wall_map.get_wall_ref(5, 5).type = Wall::dirt_wall;
 
     game_data.camera.target = {0, 0};
@@ -56,10 +56,12 @@ bool game_update() {
     // draw only blocks that are within the viewport
     Vector2 top_left_of_viewport = GetScreenToWorld2D({0, 0}, game_data.camera);
     Vector2 bottom_right_of_viewport = GetScreenToWorld2D({static_cast<float>(GetScreenWidth()), static_cast<float>(GetScreenHeight())}, game_data.camera);
+
     int viewport_min_x = static_cast<int>(floorf(top_left_of_viewport.x - 1));
     int viewport_max_x = static_cast<int>(floorf(bottom_right_of_viewport.x + 1));
     int viewport_min_y = static_cast<int>(floorf(top_left_of_viewport.y - 1));
     int viewport_max_y = static_cast<int>(floorf(bottom_right_of_viewport.y + 1));
+
     viewport_min_x = Clamp(viewport_min_x, 0, game_data.game_map.width - 1);
     viewport_max_x = Clamp(viewport_max_x, 0, game_data.game_map.width - 1);
     viewport_min_y = Clamp(viewport_min_y, 0, game_data.game_map.height - 1);
