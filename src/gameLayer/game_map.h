@@ -5,7 +5,7 @@
 #include "blocks.h"
 #include "walls.h"
 
-struct GameMap {
+struct BlockMap {
     int width{0};
     int height{0};
 
@@ -14,9 +14,7 @@ struct GameMap {
     void create(int w, int h);
 
     Block &get_block_ref(int x, int y);
-
     Block *get_block_ptr(int x, int y);
-
 };
 
 struct WallMap {
@@ -28,6 +26,5 @@ struct WallMap {
     void create(int w, int h);
 
     Wall &get_wall_ref(int x, int y);
-
     Wall *get_wall_ptr(int x, int y);
 };

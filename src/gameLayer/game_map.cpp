@@ -1,7 +1,7 @@
 #include <cassert>
 #include "game_map.h"
 
-void GameMap::create(int w, int h) {
+void BlockMap::create(int w, int h) {
     /*
      * initialize an empty map,
      * resize using width and height
@@ -16,7 +16,7 @@ void GameMap::create(int w, int h) {
     }
 }
 
-Block &GameMap::get_block_ref(int x, int y) {
+Block &BlockMap::get_block_ref(int x, int y) {
     /*
      * returns a reference to a block
      * therefore can not return null
@@ -31,7 +31,7 @@ Block &GameMap::get_block_ref(int x, int y) {
     return map_data[x + y * width];
 }
 
-Block *GameMap::get_block_ptr(int x, int y) {
+Block *BlockMap::get_block_ptr(int x, int y) {
     /*
      * returns a pointer to a block
      * returning a nullptr is safe

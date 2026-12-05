@@ -3,7 +3,7 @@
 #include "world_generator.h"
 #include "random_generator.h"
 
-void generate_world(GameMap &game_map, WallMap &wall_map, const int width, const int height, int seed = 1) {
+void generate_world(BlockMap &game_map, WallMap &wall_map, const int width, const int height, int seed = 1) {
 
     game_map.create(width, height);
     wall_map.create(width, height);

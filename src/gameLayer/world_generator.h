@@ -2,4 +2,4 @@
 
 #include "game_map.h"
 
-void generate_world(GameMap &game_map, WallMap &wall_map, int width, int height, int seed);
+void generate_world(BlockMap &game_map, WallMap &wall_map, int width, int height, int seed);
